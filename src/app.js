@@ -6,6 +6,7 @@ import urlRoutes from './routes/url.js';
 import roleRoutes from './routes/role.js';
 import userRoutes from './routes/user.js';
 import authRoutes from './routes/auth.js';
+import chatRoutes from './routes/chat.js';
 import swaggerSpec from './swagger.js';
 import AppError from './utils/AppError.js';
 import errorHandler from './middlewares/errorHandler.js';
@@ -28,7 +29,7 @@ app.use(
   cors({
     origin: process.env.FRONTEND_URL,
     credentials: true,
-  })
+  }),
 );
 
 // JSON body max 1mb
@@ -51,6 +52,7 @@ app.use('/api', urlRoutes);
 app.use('/api/roles', roleRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/chat', chatRoutes);
 
 /* === Redirect to root url ( doesnot contains prefix /api) ===*/
 app.get('/:shortId', redirectUrl); // đặt sau /api routes

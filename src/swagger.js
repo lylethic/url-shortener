@@ -19,6 +19,7 @@ const swaggerSpec = swaggerJsdoc({
       { name: 'Urls', description: 'Short URL operations' },
       { name: 'Roles', description: 'Role management' },
       { name: 'Users', description: 'User management' },
+      { name: 'Chat', description: 'Real-time chat management' },
     ],
     components: {
       securitySchemes: {
@@ -147,6 +148,31 @@ const swaggerSpec = swaggerJsdoc({
             isDeleted: { type: 'boolean', example: false },
             createdBy: { type: 'string', example: 'system' },
             updatedBy: { type: 'string', example: 'system' },
+            createdAt: { type: 'string', format: 'date-time' },
+            updatedAt: { type: 'string', format: 'date-time' },
+          },
+        },
+        Conversation: {
+          type: 'object',
+          properties: {
+            _id: { type: 'string' },
+            participants: {
+              type: 'array',
+              items: { $ref: '#/components/schemas/UserItem' },
+            },
+            lastMessage: { type: 'string' },
+            createdAt: { type: 'string', format: 'date-time' },
+            updatedAt: { type: 'string', format: 'date-time' },
+          },
+        },
+        Message: {
+          type: 'object',
+          properties: {
+            _id: { type: 'string' },
+            conversationId: { type: 'string' },
+            sender: { $ref: '#/components/schemas/UserItem' },
+            content: { type: 'string' },
+            isRead: { type: 'boolean' },
             createdAt: { type: 'string', format: 'date-time' },
             updatedAt: { type: 'string', format: 'date-time' },
           },
@@ -782,6 +808,158 @@ const swaggerSpec = swaggerJsdoc({
               content: {
                 'application/json': {
                   schema: { $ref: '#/components/schemas/ApiResponse' },
+                },
+              },
+            },
+          },
+        },
+      },
+      '/chat/conversations': {
+        get: {
+          tags: ['Chat'],
+          summary: 'Get my conversations',
+          security: [{ bearerAuth: [] }],
+          responses: {
+            200: {
+              description: 'List of conversations',
+              content: {
+                'application/json': {
+                  schema: {
+                    allOf: [
+                      { $ref: '#/components/schemas/ApiResponse' },
+                      {
+                        properties: {
+                          data: {
+                            type: 'array',
+                            items: {
+                              $ref: '#/components/schemas/Conversation',
+                            },
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+        },
+        post: {
+          tags: ['Chat'],
+          summary: 'Start or get a conversation',
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['participantId'],
+                  properties: {
+                    participantId: { type: 'string' },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            201: {
+              description: 'Conversation started',
+              content: {
+                'application/json': {
+                  schema: {
+                    allOf: [
+                      { $ref: '#/components/schemas/ApiResponse' },
+                      {
+                        properties: {
+                          data: { $ref: '#/components/schemas/Conversation' },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      '/chat/conversations/{conversationId}/messages': {
+        get: {
+          tags: ['Chat'],
+          summary: 'Get messages for a conversation',
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: 'conversationId',
+              in: 'path',
+              required: true,
+              schema: { type: 'string' },
+            },
+          ],
+          responses: {
+            200: {
+              description: 'List of messages',
+              content: {
+                'application/json': {
+                  schema: {
+                    allOf: [
+                      { $ref: '#/components/schemas/ApiResponse' },
+                      {
+                        properties: {
+                          data: {
+                            type: 'array',
+                            items: { $ref: '#/components/schemas/Message' },
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+        },
+        post: {
+          tags: ['Chat'],
+          summary: 'Send a message to a conversation',
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: 'conversationId',
+              in: 'path',
+              required: true,
+              schema: { type: 'string' },
+            },
+          ],
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['content'],
+                  properties: {
+                    content: { type: 'string', example: 'Hello, how are you?' },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            201: {
+              description: 'Message sent',
+              content: {
+                'application/json': {
+                  schema: {
+                    allOf: [
+                      { $ref: '#/components/schemas/ApiResponse' },
+                      {
+                        properties: {
+                          data: { $ref: '#/components/schemas/Message' },
+                        },
+                      },
+                    ],
+                  },
                 },
               },
             },
