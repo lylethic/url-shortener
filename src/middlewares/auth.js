@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import AppError from '../utils/AppError.js';
 import Role from '../models/Role.js';
 
-const JWT_SECRET = process.env.SECRETKEY || 'change_me';
+const JWT_SECRET = process.env.SECRETKEY;
 
 export const requireAuth = (req, res, next) => {
   const header = req.headers.authorization || '';
@@ -27,7 +27,7 @@ export const requireAuth = (req, res, next) => {
 
 export const requireRole = (allowedRoles = []) => {
   const allowed = new Set(
-    Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles]
+    Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles],
   );
 
   return (req, res, next) => {
@@ -44,8 +44,8 @@ const normalizeRoleName = (name) =>
 export const requireRoleName = (allowedNames = []) => {
   const allowed = new Set(
     (Array.isArray(allowedNames) ? allowedNames : [allowedNames]).map(
-      normalizeRoleName
-    )
+      normalizeRoleName,
+    ),
   );
 
   return async (req, res, next) => {
