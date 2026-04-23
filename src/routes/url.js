@@ -1,19 +1,11 @@
 import express from 'express';
-import {
-  createShortUrl,
-  redirectUrl,
-  getAllUrl,
-  deleteItemAsync,
-} from '../controllers/urlController.js';
+import urlController from '../controllers/urlController.js';
 
 const router = express.Router();
 
-router.get('/shorten', getAllUrl);
-router.post('/shorten', createShortUrl);
-
-// router.get('/:shortId', redirectUrl);
-
-// hard delete
-router.delete('/shorten/:id', deleteItemAsync);
+router.get('/shorten', urlController.getAllUrl);
+router.post('/shorten', urlController.createShortUrl);
+router.get('/:shortId', urlController.redirectUrl);
+router.delete('/shorten/:id', urlController.deleteUrl);
 
 export default router;

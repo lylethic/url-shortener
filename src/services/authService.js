@@ -9,7 +9,7 @@ import {
 } from '../utils/helpersValidattionUtils.js';
 import Role from '../models/Role.js';
 
-const JWT_SECRET = process.env.SECRETKEY || 'change_me';
+const JWT_SECRET = process.env.SECRETKEY;
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '1h';
 
 const signToken = (user) =>
@@ -18,7 +18,7 @@ const signToken = (user) =>
     JWT_SECRET,
     {
       expiresIn: JWT_EXPIRES_IN,
-    }
+    },
   );
 
 export const register = async ({ fullname, email, password }) => {
@@ -62,9 +62,6 @@ export const register = async ({ fullname, email, password }) => {
       },
     };
   } catch (err) {
-    if (isDupKeyError(err)) {
-      throw new AppError('Email already exists', 409);
-    }
     throw err;
   }
 };

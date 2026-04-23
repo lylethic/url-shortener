@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import Message from '../models/Message.js';
 import Conversation from '../models/Conversation.js';
 
-const JWT_SECRET = process.env.SECRETKEY || 'change_me';
+const JWT_SECRET = process.env.SECRETKEY;
 
 export const initSocket = (server) => {
   const io = new Server(server, {
@@ -16,7 +16,8 @@ export const initSocket = (server) => {
 
   // Authentication Middleware for Socket.io
   io.use((socket, next) => {
-    const token = socket.handshake.auth.token || socket.handshake.headers.authorization;
+    const token =
+      socket.handshake.auth.token || socket.handshake.headers.authorization;
 
     if (!token) {
       return next(new Error('Authentication error: No token provided'));
@@ -44,7 +45,9 @@ export const initSocket = (server) => {
     // Join conversation rooms
     socket.on('join_conversation', (conversationId) => {
       socket.join(conversationId);
-      console.log(`User ${socket.user.id} joined conversation: ${conversationId}`);
+      console.log(
+        `User ${socket.user.id} joined conversation: ${conversationId}`,
+      );
     });
 
     // Handle sending message

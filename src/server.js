@@ -1,10 +1,9 @@
-import dotenv from 'dotenv';
+// Must be the very first import so env vars are available to all modules
+import 'dotenv/config';
 import mongoose from 'mongoose';
 import http from 'http';
 import app from './app.js';
 import { initSocket } from './services/socketService.js';
-
-dotenv.config();
 
 const server = http.createServer(app);
 initSocket(server);

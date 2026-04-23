@@ -11,7 +11,8 @@ const swaggerSpec = swaggerJsdoc({
 
     servers: [
       {
-        url: '/api',
+        url: 'http://localhost:5000/api',
+        description: 'Local server',
       },
     ],
     tags: [
@@ -35,16 +36,16 @@ const swaggerSpec = swaggerJsdoc({
           required: ['fullname', 'email', 'password'],
           properties: {
             fullname: { type: 'string', example: 'John Doe' },
-            email: { type: 'string', example: 'john@example.com' },
-            password: { type: 'string', example: '123456' },
+            email: { type: 'string', example: 'a@gmail.com' },
+            password: { type: 'string', example: 'Aa@123123' },
           },
         },
         AuthLogin: {
           type: 'object',
           required: ['email', 'password'],
           properties: {
-            email: { type: 'string', example: 'john@example.com' },
-            password: { type: 'string', example: '123456' },
+            email: { type: 'string', example: 'a@gmail.com' },
+            password: { type: 'string', example: 'Aa@123123' },
           },
         },
         AuthResponse: {
@@ -119,6 +120,7 @@ const swaggerSpec = swaggerJsdoc({
           type: 'object',
           required: ['fullname', 'roleId', 'email'],
           properties: {
+            username: { type: 'string', example: 'john' },
             fullname: { type: 'string', example: 'John Doe' },
             roleId: { type: 'string', example: 'admin' },
             email: { type: 'string', example: 'john@example.com' },
@@ -741,7 +743,7 @@ const swaggerSpec = swaggerJsdoc({
             },
           },
         },
-        patch: {
+        put: {
           tags: ['Users'],
           summary: 'Update user',
           security: [{ bearerAuth: [] }],
